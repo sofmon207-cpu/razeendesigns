@@ -24,7 +24,7 @@ const ContactSection = () => {
     }
     setStatus("sending");
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 25000);
+    const timer = window.setTimeout(() => controller.abort(), 90000);
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
         method: "POST",
@@ -146,9 +146,9 @@ const ContactSection = () => {
               </fieldset>
               <p id="email-help" role="status" className="mt-4 text-sm text-muted-foreground">
                 {status === "success" && <span className="text-primary">Thank you! Your message was submitted.</span>}
-                {status === "error" && <>Submission couldn’t be confirmed. Check your details and try again or email <a className="break-all text-primary" href={`mailto:${email}`}>{email}</a>.</>}
+                {status === "error" && <>Submission couldn’t be confirmed. Your text is still here. If you don’t hear back, contact <a className="break-all text-primary" href={`mailto:${email}`}>{email}</a>.</>}
                 {status === "idle" && "FormSubmit sends your details and message to my inbox."}
-                {status === "sending" && "Please keep this page open."}
+                {status === "sending" && "Please keep this page open while we confirm your submission."}
               </p>
             </form>
           </motion.div>
