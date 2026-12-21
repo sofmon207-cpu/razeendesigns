@@ -50,7 +50,7 @@ const AboutSection = () => {
             className="space-y-8"
           >
             <p className="font-body text-lg text-muted-foreground leading-relaxed">
-              I'm a passionate graphic designer with over 5 years of experience creating 
+              I'm a passionate graphic designer creating 
               compelling visual identities, digital experiences, and brand stories. My approach 
               combines strategic thinking with creative execution to deliver designs that not 
               only look stunning but also drive real results.
@@ -134,3 +134,4 @@ const AboutSection = () => {
 };
 
 export default AboutSection;
+

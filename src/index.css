@@ -22,7 +22,7 @@
     --secondary-foreground: 45 20% 95%;
 
     --muted: 220 10% 20%;
-    --muted-foreground: 220 10% 60%;
+    --muted-foreground: 220 10% 72%;
 
     --accent: 66 100% 50%;
     --accent-foreground: 220 15% 10%;
@@ -179,4 +179,10 @@
   50% {
     opacity: 1;
   }
+}
+
+section[id]:not(#home):not(.section-padding) { scroll-margin-top: 6rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float, .animate-orbit, .animate-orbit-reverse, .animate-pulse-glow { animation: none; }
 }

@@ -1,39 +1,21 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { Mail, MapPin, Send, Linkedin, Instagram, Twitter, Dribbble } from 'lucide-react';
+import { useRef } from 'react';
+import { Mail, MapPin, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { useToast } from '@/hooks/use-toast';
-
-const socialLinks = [
-  { icon: Linkedin, href: '#', label: 'LinkedIn' },
-  { icon: Instagram, href: '#', label: 'Instagram' },
-  { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Dribbble, href: '#', label: 'Dribbble' },
-];
+const email = "syedshahrazeen18@gmail.com";
 
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
-    
-    setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = String(data.get("subject")).trim();
+    const body = [data.get("message"), "", data.get("name"), data.get("email")].join("\r\n");
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -96,7 +78,7 @@ const ContactSection = () => {
                 </label>
                 <Input
                   id="subject"
-                  name="subject"
+                  name="subject" maxLength={120}
                   placeholder="Project Inquiry"
                   required
                   className="bg-card border-border focus:border-primary h-12"
@@ -109,11 +91,11 @@ const ContactSection = () => {
                 </label>
                 <Textarea
                   id="message"
-                  name="message"
+                  name="message" maxLength={1200}
                   placeholder="Tell me about your project..."
                   required
                   rows={6}
-                  className="bg-card border-border focus:border-primary resize-none"
+                  className="bg-card border-border focus:border-primary resize-y"
                 />
               </div>
               
@@ -121,12 +103,15 @@ const ContactSection = () => {
                 type="submit"
                 variant="hero"
                 size="xl"
-                className="w-full md:w-auto"
-                disabled={isSubmitting}
+                className="w-full px-4 md:w-auto"
+                aria-describedby="email-help"
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                Open email draft
                 <Send className="w-4 h-4 ml-2" />
               </Button>
+              <p id="email-help" className="text-muted-foreground text-sm">
+                Send the draft in your email app. If it doesn’t open, email me directly at <a className="text-primary break-all" href={`mailto:${email}`}>{email}</a>.
+              </p>
             </form>
           </motion.div>
 
@@ -137,7 +122,7 @@ const ContactSection = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="space-y-8"
           >
-            <div className="card-glow p-8 rounded-2xl">
+            <div className="card-glow p-4 sm:p-8 rounded-2xl">
               <h3 className="font-display text-2xl font-bold mb-6">Contact Information</h3>
               
               <div className="space-y-6">
@@ -147,8 +132,8 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <p className="font-body text-sm text-muted-foreground">Email</p>
-                    <a href="mailto:hello@designer.com" className="font-body text-foreground hover:text-primary transition-colors">
-                      hello@designer.com
+                    <a href={`mailto:${email}`} className="font-body break-all text-foreground hover:text-primary transition-colors">
+                      {email}
                     </a>
                   </div>
                 </div>
@@ -164,30 +149,8 @@ const ContactSection = () => {
                 </div>
               </div>
 
-              {/* Social Links */}
-              <div className="mt-8 pt-8 border-t border-border">
-                <p className="font-body text-sm text-muted-foreground mb-4">Follow Me</p>
-                <div className="flex gap-4">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      aria-label={social.label}
-                      className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
-                    >
-                      <social.icon className="w-5 h-5" />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
 
-            {/* Quote */}
-            <div className="p-8 rounded-2xl border border-primary/20 bg-primary/5">
-              <blockquote className="font-display text-xl italic text-foreground">
-                "Great design is not just what it looks like, it's about how it works and the story it tells."
-              </blockquote>
-            </div>
           </motion.div>
         </div>
       </div>
@@ -196,3 +159,4 @@ const ContactSection = () => {
 };
 
 export default ContactSection;
+

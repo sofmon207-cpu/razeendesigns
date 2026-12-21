@@ -4,8 +4,8 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
-          <a href="#home" className="font-display text-2xl font-bold text-foreground">
-            Portfolio<span className="text-primary">.</span>
+          <a href="/#home" className="font-display text-2xl font-bold text-foreground">
+            Razeen Designs<span className="text-primary">.</span>
           </a>
 
           {/* Copyright */}
@@ -22,3 +22,4 @@ const Footer = () => {
 };
 
 export default Footer;
+
