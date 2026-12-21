@@ -151,7 +151,7 @@ const HeroSection = () => {
             delay: 0.5,
             duration: 0.8
           }} className="relative z-10 rounded-full overflow-hidden w-[260px] h-[260px] md:w-[360px] md:h-[360px] border-4 border-primary/40 shadow-[0_0_40px_rgba(205,255,50,0.3)]">
-              <img alt="Shah Razeen - Graphic Designer" className="w-full h-full object-cover object-top scale-110" src="/lovable-uploads/0596875a-c388-45b5-bda4-54c984147d19.png" />
+              <img alt="Shah Razeen - Graphic Designer" className="w-full h-full object-cover object-top scale-110" src="/portrait.webp" loading="eager" decoding="async" />
             </motion.div>
 
             {/* Floating tool icons */}

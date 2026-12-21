@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Mail, MapPin, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,12 +10,44 @@ const email = "syedshahrazeen18@gmail.com";
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = String(data.get("subject")).trim();
-    const body = [data.get("message"), "", data.get("name"), data.get("email")].join("\r\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    if (data.get("_honey")) return;
+    const field = (key: string) => String(data.get(key) ?? "").trim();
+    if (!["name", "email", "subject", "message"].every(field)) {
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 25000);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: field("name"),
+          email: field("email"),
+          _subject: "Razeen Designs | " + field("subject"),
+          message: field("message"),
+        }),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, "true"].includes(result.success) || /activat|confirm your/i.test(result.message ?? "")) {
+        throw new Error("Submission not confirmed");
+      }
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    } finally {
+      window.clearTimeout(timer);
+    }
   };
 
   return (
@@ -43,7 +75,9 @@ const ContactSection = () => {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} onChange={() => { if (status !== "sending") setStatus("idle"); }}>
+              <fieldset className="space-y-6 min-w-0" disabled={status === "sending"}>
+              <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="font-body text-sm text-muted-foreground">
@@ -51,7 +85,7 @@ const ContactSection = () => {
                   </label>
                   <Input
                     id="name"
-                    name="name"
+                    name="name" maxLength={100}
                     placeholder="John Doe"
                     required
                     className="bg-card border-border focus:border-primary h-12"
@@ -106,11 +140,15 @@ const ContactSection = () => {
                 className="w-full px-4 md:w-auto"
                 aria-describedby="email-help"
               >
-                Open email draft
+                {status === "sending" ? "Sending…" : "Send Message"}
                 <Send className="w-4 h-4 ml-2" />
               </Button>
-              <p id="email-help" className="text-muted-foreground text-sm">
-                Send the draft in your email app. If it doesn’t open, email me directly at <a className="text-primary break-all" href={`mailto:${email}`}>{email}</a>.
+              </fieldset>
+              <p id="email-help" role="status" className="mt-4 text-sm text-muted-foreground">
+                {status === "success" && <span className="text-primary">Thank you! Your message was submitted.</span>}
+                {status === "error" && <>Submission couldn’t be confirmed. Check your details and try again or email <a className="break-all text-primary" href={`mailto:${email}`}>{email}</a>.</>}
+                {status === "idle" && "FormSubmit sends your details and message to my inbox."}
+                {status === "sending" && "Please keep this page open."}
               </p>
             </form>
           </motion.div>

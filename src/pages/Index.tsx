@@ -12,8 +12,8 @@ const Index = () => {
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navigation />
       <HeroSection />
-      <AboutSection />
       <PortfolioSection />
+      <AboutSection />
       <ServicesSection />
       <ContactSection />
       <Footer />
@@ -23,3 +23,4 @@ const Index = () => {
 };
 
 export default Index;
+

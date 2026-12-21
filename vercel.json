@@ -1,3 +1,37 @@
 {
-  "rewrites": [{ "source": "/my-work", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/my-work",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/previews/:file*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/work/:file*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/portrait.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ]
 }
