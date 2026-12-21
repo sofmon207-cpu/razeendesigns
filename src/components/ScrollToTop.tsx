@@ -32,7 +32,7 @@ const ScrollToTop = () => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground shadow-lg hover:shadow-xl transition-shadow"
+          className="hidden lg:flex fixed bottom-6 right-3 z-50 w-12 h-12 rounded-full bg-primary items-center justify-center text-primary-foreground shadow-lg hover:shadow-xl transition-shadow"
           aria-label="Scroll to top"
         >
           <ArrowUp className="w-5 h-5" />
@@ -43,3 +43,4 @@ const ScrollToTop = () => {
 };
 
 export default ScrollToTop;
+

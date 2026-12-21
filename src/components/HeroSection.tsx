@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import designerPhoto from '@/assets/designer-photo.png';
 const toolIcons = [{
   name: 'Ps',
   fullName: 'Photoshop',
@@ -32,7 +31,7 @@ const HeroSection = () => {
       {/* Grain overlay */}
       <div className="absolute inset-0 grain-overlay" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pt-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12 pt-24 pb-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <motion.div initial={{
@@ -67,7 +66,7 @@ const HeroSection = () => {
             delay: 0.3,
             duration: 0.8
           }} className="leading-none tracking-wide">
-              <span className="font-hero text-7xl md:text-9xl lg:text-[10rem]">SHAH RAZEEN</span><br />
+              <span className="font-hero text-7xl md:text-9xl lg:text-[clamp(6rem,11vw,10rem)]">SHAH RAZEEN</span><br />
               <span className="text-gradient font-display text-3xl font-bold">Graphic Designer</span>
             </motion.h1>
 
@@ -80,7 +79,7 @@ const HeroSection = () => {
           }} transition={{
             delay: 0.5
           }} className="font-body text-xl text-muted-foreground max-w-md">
-              Crafting bold visual stories through design, branding, and digital experiences that leave lasting impressions.
+              I design YouTube thumbnails, gaming logos, posters and brand identities for creators and businesses.
             </motion.p>
 
             <motion.div initial={{
@@ -92,19 +91,8 @@ const HeroSection = () => {
           }} transition={{
             delay: 0.7
           }} className="flex flex-wrap gap-4">
-              <Link to="/my-work">
-                <Button variant="hero" size="xl">
-                  View Work
-                </Button>
-              </Link>
-              <Button variant="heroOutline" size="xl" onClick={() => {
-                const element = document.getElementById('contact');
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}>
-                Contact Me
-              </Button>
+              <Button asChild variant="hero" size="xl"><Link to="/my-work">View Work</Link></Button>
+              <Button asChild variant="heroOutline" size="xl"><Link to="/#contact">Contact Me</Link></Button>
             </motion.div>
 
             {/* Stats */}
@@ -116,7 +104,7 @@ const HeroSection = () => {
             y: 0
           }} transition={{
             delay: 0.9
-          }} className="flex gap-12 pt-8 pb-12">
+          }} className="grid grid-cols-3 gap-3 pt-4 pb-8">
               <div>
                 <p className="font-display text-4xl font-bold text-primary">3+</p>
                 <p className="font-body text-sm text-muted-foreground">Years Experience</p>
@@ -142,7 +130,7 @@ const HeroSection = () => {
         }} transition={{
           duration: 1,
           ease: 'easeOut'
-        }} className="relative flex items-center justify-center">
+        }} className="relative flex items-center justify-center mb-16 lg:mb-0">
             {/* Glowing circles */}
             <div className="absolute w-[380px] h-[380px] md:w-[480px] md:h-[480px] rounded-full bg-primary/20 blur-3xl" />
             <div className="absolute w-[340px] h-[340px] md:w-[440px] md:h-[440px] rounded-full bg-primary/30 blur-2xl" />
@@ -176,7 +164,7 @@ const HeroSection = () => {
           }} transition={{
             delay: 1 + index * 0.1,
             type: 'spring'
-          }} className={`floating-icon w-16 h-16 md:w-20 md:h-20 ${tool.position} animate-float flex items-center justify-center`} style={{
+          }} className={`floating-icon z-20 w-14 h-14 md:w-20 md:h-20 ${tool.position} animate-float flex items-center justify-center`} style={{
             animationDelay: `${index * 0.5}s`,
             background: `linear-gradient(135deg, ${tool.color}35, ${tool.color}55)`,
             borderColor: tool.color,
@@ -184,7 +172,7 @@ const HeroSection = () => {
           }}>
                 <span style={{
               color: tool.color
-            }} className="font-display font-bold text-xl md:text-lg">
+            }} className="font-display font-bold text-xs md:text-base">
                   {tool.name}
                 </span>
               </motion.div>)}
@@ -198,7 +186,7 @@ const HeroSection = () => {
         opacity: 1
       }} transition={{
         delay: 1.5
-      }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      }} className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2">
           <span className="font-body text-xs text-muted-foreground">Scroll Down</span>
           <motion.div animate={{
           y: [0, 10, 0]
