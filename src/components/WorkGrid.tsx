@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { Artwork } from "@/work";
 
+const preview = (src: string) => src.replace("/work/", "/previews/");
+
 export default function WorkGrid({ items, category }: { items: Artwork[]; category: string }) {
   const [index, setIndex] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -19,7 +21,12 @@ export default function WorkGrid({ items, category }: { items: Artwork[]; catego
             opener.current = event.currentTarget;
             setIndex(i);
           }} className="group text-left self-start rounded-xl focus-visible:ring-2 ring-primary">
-            <img loading="lazy" decoding="async" src={item.src} alt=""
+            <img loading={category === "Thumbnails" && i < 3 ? "eager" : "lazy"} decoding="async"
+              src={preview(item.src)}
+              onError={event => {
+                const image = event.currentTarget;
+                if (image.getAttribute("src") !== item.src) image.src = item.src;
+              }} alt=""
               className={`w-full object-contain bg-black/40 rounded-xl ring-1 ring-border group-hover:ring-primary transition-shadow ${mobile ? "aspect-[9/20]" : portrait ? "aspect-[3/4]" : wide ? "aspect-video" : "aspect-[4/3]"}`} />
             <span className="block mt-3 font-medium group-hover:text-primary">{item.title}</span>
           </button>
@@ -32,7 +39,12 @@ export default function WorkGrid({ items, category }: { items: Artwork[]; catego
           if (e.key === "ArrowLeft") move(-1);
         }}
         className="w-[95vw] max-w-6xl max-h-[94dvh] overflow-auto p-4 pt-12">
-        <img src={active.src} alt={active.title} className="w-full h-[62dvh] object-contain" />
+        <div className="relative h-[62dvh]">
+          <img alt="" src={preview(active.src)} className="absolute inset-0 w-full h-full object-contain" />
+          <img key={active.src} src={active.src} alt={active.title}
+            className="relative w-full h-full object-contain opacity-0 transition-opacity"
+            onLoad={event => event.currentTarget.classList.replace("opacity-0", "opacity-100")} />
+        </div>
         <div className="flex items-center justify-between gap-3">
           <button aria-label="Previous design" className="p-2 hover:text-primary" onClick={() => move(-1)}><ChevronLeft /></button>
           <DialogTitle className="text-center text-base" aria-live="polite">{active.title}</DialogTitle>
