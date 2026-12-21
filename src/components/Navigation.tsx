@@ -15,7 +15,7 @@ export default function Navigation() {
   useEffect(() => {
     setOpen(false);
     const section = document.getElementById(hash.slice(1));
-    if (section) section.scrollIntoView();
+    if (section) section.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
     const isWork = pathname.replace(/\/$/, "") === "/my-work";
     const url = "https://razeendesigns.vercel.app/" + (isWork ? "my-work" : "");
@@ -32,7 +32,8 @@ export default function Navigation() {
   return (
     <nav aria-label="Main" onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}
       className="fixed inset-x-0 top-0 z-50 bg-background/95 backdrop-blur-lg">
-      <div className="h-20 flex justify-end items-center md:justify-center px-6">
+      <div className="h-20 flex justify-between items-center max-w-7xl mx-auto lg:px-12 px-6">
+        <Link to="/#home" className="font-display font-bold text-lg">Razeen<span className="text-primary">.</span></Link>
         <button className="md:hidden p-2" aria-expanded={open} aria-controls="main-links"
           aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}

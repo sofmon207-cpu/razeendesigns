@@ -1,13 +1,13 @@
-export type Artwork = { title: string; src: string };
+export type Artwork = { title: string; src: string; featured?: boolean; note?: string; before?: string };
 
-export const collections = [
+export const collections: { name: string; items: Artwork[] }[] = [
   {
     name: "Thumbnails",
     items: [
-      { title: "Fortnite — 1 HP", src: "/work/fortnite-1-hp.webp" },
-      { title: "Minecraft — One Life", src: "/work/minecraft-one-life.webp" },
-      { title: "League of Legends — Baron Steal", src: "/work/league-of-legends-baron-steal.webp" },
-      { title: "Rainbow Six Siege — 1v5 Clutch", src: "/work/rainbow-six-siege-1v5-clutch.webp" },
+      { title: "Fortnite — 1 HP", src: "/work/fortnite-1-hp.webp", note: "I put the nearly empty health bar above the attacker. Your eye goes from Jonesy’s expression to the last sliver of red, then down to the shot coming through the wall.", featured: true },
+      { title: "Minecraft — One Life", src: "/work/minecraft-one-life.webp", before: "/work/minecraft-before.webp", note: "The lava tells you what could go wrong. I placed ONE LIFE in the open sky so you know how much the jump matters without covering the landing or the chest.", featured: true },
+      { title: "League of Legends — Baron Steal", src: "/work/league-of-legends-baron-steal.webp", featured: true },
+      { title: "Rainbow Six Siege — 1v5 Clutch", src: "/work/rainbow-six-siege-1v5-clutch.webp", featured: true },
       { title: "GTA VI — Trailer Review", src: "/work/gta-vi-trailer-review.webp" },
       { title: "GTA VI — Player Guide", src: "/work/gta-vi-player-guide.webp" },
       { title: "Travel Vlog", src: "/work/travel-vlog.webp" },
@@ -17,8 +17,8 @@ export const collections = [
   {
     name: "Logos",
     items: [
-      { title: "Deadly Sniper", src: "/work/deadly-sniper.webp" },
-      { title: "Shiragiku", src: "/work/shiragiku.webp" },
+      { title: "Deadly Sniper", src: "/work/deadly-sniper.webp", featured: true },
+      { title: "Shiragiku", src: "/work/shiragiku.webp", note: "I framed the astronaut in a sharp crest and repeated its purple edges in the lettering. The bright outline keeps the mascot separate from the galaxy behind it.", featured: true },
       { title: "Night Hunter", src: "/work/night-hunter.webp" },
       { title: "Shadow Reaper", src: "/work/shadow-reaper.webp" },
       { title: "Venom Strike", src: "/work/venom-strike.webp" },

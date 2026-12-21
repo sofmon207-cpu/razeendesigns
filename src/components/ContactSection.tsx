@@ -19,7 +19,9 @@ const ContactSection = () => {
     if (data.get("_honey")) return;
     const field = (key: string) => String(data.get(key) ?? "").trim();
     if (!["name", "email", "subject", "message"].every(field)) {
-      setStatus("error");
+      const missing = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input[required],textarea[required]")).find(input => !input.value.trim());
+      missing?.setCustomValidity("Please enter more than spaces.");
+      missing?.reportValidity();
       return;
     }
     setStatus("sending");
@@ -64,7 +66,7 @@ const ContactSection = () => {
             Let's Create <span className="text-gradient">Together</span>
           </h2>
           <p className="font-body text-muted-foreground text-lg mt-4 max-w-2xl mx-auto">
-            Have a project in mind? I'd love to hear about it. Let's discuss how we can bring your vision to life.
+            Tell me what you need, when you need it and where to see your channel or brand.
           </p>
         </motion.div>
 
@@ -75,7 +77,10 @@ const ContactSection = () => {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <form onSubmit={handleSubmit} onChange={() => { if (status !== "sending") setStatus("idle"); }}>
+            <form onInput={event => {
+              const target = event.target;
+              if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) target.setCustomValidity("");
+            }} onSubmit={handleSubmit} onChange={() => { if (status !== "sending") setStatus("idle"); }}>
               <fieldset className="space-y-6 min-w-0" disabled={status === "sending"}>
               <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
               <div className="grid md:grid-cols-2 gap-6">
@@ -85,7 +90,7 @@ const ContactSection = () => {
                   </label>
                   <Input
                     id="name"
-                    name="name" maxLength={100}
+                    name="name" autoComplete="name" maxLength={100}
                     placeholder="John Doe"
                     required
                     className="bg-card border-border focus:border-primary h-12"
@@ -98,7 +103,7 @@ const ContactSection = () => {
                   <Input
                     id="email"
                     name="email"
-                    type="email"
+                    type="email" autoComplete="email"
                     placeholder="john@example.com"
                     required
                     className="bg-card border-border focus:border-primary h-12"
@@ -113,7 +118,7 @@ const ContactSection = () => {
                 <Input
                   id="subject"
                   name="subject" maxLength={120}
-                  placeholder="Project Inquiry"
+                  placeholder="Minecraft thumbnail for Friday"
                   required
                   className="bg-card border-border focus:border-primary h-12"
                 />
@@ -126,7 +131,7 @@ const ContactSection = () => {
                 <Textarea
                   id="message"
                   name="message" maxLength={1200}
-                  placeholder="Tell me about your project..."
+                  placeholder="Video idea, channel link, references and deadline…"
                   required
                   rows={6}
                   className="bg-card border-border focus:border-primary resize-y"
@@ -146,9 +151,9 @@ const ContactSection = () => {
               </fieldset>
               <p id="email-help" role="status" className="mt-4 text-sm text-muted-foreground">
                 {status === "success" && <span className="text-primary">Thank you! Your message was submitted.</span>}
-                {status === "error" && <>Submission couldn’t be confirmed. Your text is still here. If you don’t hear back, contact <a className="break-all text-primary" href={`mailto:${email}`}>{email}</a>.</>}
+                {status === "error" && <>Submission couldn’t be confirmed. Your message is still here. Copy it and email <a className="break-all text-primary" href={`mailto:${email}`}>{email}</a>.</>}
                 {status === "idle" && "FormSubmit sends your details and message to my inbox."}
-                {status === "sending" && "Please keep this page open while we confirm your submission."}
+                {status === "sending" && "Please keep this page open. Confirmation can take up to 90 seconds."}
               </p>
             </form>
           </motion.div>
