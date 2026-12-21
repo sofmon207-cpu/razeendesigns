@@ -17,7 +17,16 @@ export default function Navigation() {
     const section = document.getElementById(hash.slice(1));
     if (section) section.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = pathname === "/my-work" ? "My Work | Razeen Designs" : "Razeen Designs | Graphic & Thumbnail Designer";
+    const isWork = pathname.replace(/\/$/, "") === "/my-work";
+    const url = "https://razeendesigns.vercel.app/" + (isWork ? "my-work" : "");
+    const description = isWork
+      ? "Browse Syed Shah Razeen’s YouTube thumbnails, gaming logos, stream graphics, posters, mockups and mobile app designs."
+      : "Explore Syed Shah Razeen’s gaming thumbnails, custom logos, posters and brand design.";
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", isWork ? "My Work | Razeen Designs" : "Razeen Designs");
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(meta => meta.setAttribute("content", description));
+    document.title = isWork ? "My Work | Razeen Designs" : "Razeen Designs | Graphic & Thumbnail Designer";
   }, [hash, pathname, key]);
 
   return (

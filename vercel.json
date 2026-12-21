@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/my-work",
-      "destination": "/index.html"
+      "destination": "/my-work.html"
     }
   ],
   "headers": [
